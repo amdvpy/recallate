@@ -253,6 +253,7 @@
     const player = new Audio();
     const soundList = document.getElementById("soundList");
     const loopCheck = document.getElementById("loopCheck");
+    const avatarClosed = document.getElementById("avatarClosed");
     const avatarOpen = document.getElementById("avatarOpen");
 
     let mouthInterval = null;
@@ -262,9 +263,11 @@
     function startMouthAnimation() {
       stopMouthAnimation();
       mouthOpen = true;
+      avatarClosed.style.visibility = "hidden";
       avatarOpen.style.visibility = "visible";
       mouthInterval = setInterval(() => {
         mouthOpen = !mouthOpen;
+        avatarClosed.style.visibility = mouthOpen ? "hidden" : "visible";
         avatarOpen.style.visibility = mouthOpen ? "visible" : "hidden";
       }, 150);
     }
@@ -275,6 +278,7 @@
         mouthInterval = null;
       }
       mouthOpen = false;
+      avatarClosed.style.visibility = "visible";
       avatarOpen.style.visibility = "hidden";
     }
 
