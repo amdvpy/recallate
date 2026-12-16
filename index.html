@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3DRNMLPTZD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-3DRNMLPTZD');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Recallate - Botonera</title>
+  <style>
+    :root {
+      --bg: #111317;
+      --card: #1c2026;
+      --card-hover: #272c35;
+      --accent: #ffffff;
+      --accent-text: #111317;
+      --whatsapp: #25D366;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 22px 16px 48px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .avatar-wrap {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background-color: var(--card);
+      border: 2px solid #2d333f;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .top-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .action-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+    .btn-random {
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: #0b141a;
+    }
+    .controls-bar {
+      background-color: var(--card);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .loop-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .loop-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--whatsapp);
+      cursor: pointer;
+    }
+    .btn-stop {
+      background-color: #ef4444;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-stop:active {
+      transform: scale(0.96);
+    }
+    .sound-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sound-btn {
+      width: 100%;
+      background-color: var(--card);
+      color: var(--text);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 15px 16px;
+      font-size: 15.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .sound-btn:hover {
+      background-color: var(--card-hover);
+    }
+    .sound-btn:active {
+      transform: scale(0.99);
+    }
+    .sound-btn.playing {
+      background-color: var(--card-hover);
+      border-color: var(--whatsapp);
+    }
+    .speaker-icon {
+      font-size: 18px;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>RECALLATE</h1>
+      <p class="subtitle">Tocá cualquier frase para reproducir</p>
+    </header>
+
+    <div class="avatar-wrap" id="avatarContainer">
+      <img
+        id="avatarImg"
+        src="recanate_1.png"
+        alt="Recallate"
+        onerror="document.getElementById('avatarContainer').style.display='none'"
+      />
+    </div>
+
+    <div class="top-actions">
+      <button class="action-btn btn-random" type="button" onclick="playRandom()">
+        <span>🎲</span>
+        <span>Aleatorio</span>
+      </button>
+      <button class="action-btn btn-whatsapp" type="button" onclick="shareWhatsApp()">
+        <span>📲</span>
+        <span>Pasar por WhatsApp</span>
+      </button>
+    </div>
+
+    <div class="controls-bar">
+      <label class="loop-label" for="loopCheck">
+        <input type="checkbox" id="loopCheck" />
+        <span>Repetir audio en bucle</span>
+      </label>
+      <button class="btn-stop" type="button" onclick="stopAudio()">
+        <span>⏹</span>
+        <span>Parar</span>
+      </button>
+    </div>
+
+    <div class="sound-list" id="soundList"></div>
+  </div>
+
+  <script>
+    const audios = [
+      { label: "Amarilla HDP", file: "audios/amarilla_hdp.mp3" },
+      { label: "Andate Juan Ángel, andate", file: "audios/andate_juan_angel_andate.mp3" },
+      { label: "Empleadito Juan Ángel Napout", file: "audios/empleadito_juan_angel_napout.mp3" },
+      { label: "Ese es el hecho", file: "audios/ese_es_el_hecho.mp3" },
+      { label: "HDP ladrón descarado", file: "audios/hdp_ladron_descarado.mp3" },
+      { label: "Me gusta carajo", file: "audios/me_gusta_carajo.mp3" },
+      { label: "Meter bala", file: "audios/meter_bala.mp3" },
+      { label: "Monigote", file: "audios/monigote.mp3" },
+      { label: "No Arturo", file: "audios/no_arturo.mp3" },
+      { label: "Preso mierda, libertad", file: "audios/preso_mierda_libertad.mp3" },
+      { label: "Puta Zapag", file: "audios/puta_zapag.mp3" },
+      { label: "Sueldo mínimo", file: "audios/sueldo_minimo.mp3" }
+    ];
+
+    const player = new Audio();
+    const soundList = document.getElementById("soundList");
+    const loopCheck = document.getElementById("loopCheck");
+    const avatarImg = document.getElementById("avatarImg");
+
+    let mouthInterval = null;
+    let mouthOpen = false;
+    let activeButton = null;
+
+    function startMouthAnimation() {
+      stopMouthAnimation();
+      mouthInterval = setInterval(() => {
+        mouthOpen = !mouthOpen;
+        avatarImg.src = mouthOpen ? "recanate_2.png" : "recanate_1.png";
+      }, 150);
+    }
+
+    function stopMouthAnimation() {
+      if (mouthInterval) {
+        clearInterval(mouthInterval);
+        mouthInterval = null;
+      }
+      mouthOpen = false;
+      avatarImg.src = "recanate_1.png";
+    }
+
+    function clearActiveButton() {
+      if (activeButton) {
+        activeButton.classList.remove("playing");
+        activeButton = null;
+      }
+    }
+
+    function playAudio(item, btnElement) {
+      stopAudio();
+      player.src = item.file;
+      player.loop = loopCheck.checked;
+
+      if (btnElement) {
+        activeButton = btnElement;
+        activeButton.classList.add("playing");
+      }
+
+      startMouthAnimation();
+      player.play().catch((err) => {
+        console.error("Error al reproducir:", err);
+        stopAudio();
+      });
+
+      if (typeof gtag === "function") {
+        gtag("event", "play_audio", {
+          event_category: "botonera",
+          event_label: item.label
+        });
+      }
+    }
+
+    function stopAudio() {
+      player.pause();
+      player.currentTime = 0;
+      stopMouthAnimation();
+      clearActiveButton();
+    }
+
+    function playRandom() {
+      if (!audios.length) return;
+      const idx = Math.floor(Math.random() * audios.length);
+      const buttons = soundList.querySelectorAll(".sound-btn");
+      playAudio(audios[idx], buttons[idx]);
+    }
+
+    function shareWhatsApp() {
+      const url = window.location.href;
+      const text = encodeURIComponent("Escuchá la botonera de Recallate: " + url);
+      window.open("https://api.whatsapp.com/send?text=" + text, "_blank");
+    }
+
+    loopCheck.addEventListener("change", () => {
+      player.loop = loopCheck.checked;
+    });
+
+    player.addEventListener("ended", () => {
+      if (!player.loop) {
+        stopMouthAnimation();
+        clearActiveButton();
+      }
+    });
+
+    audios.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sound-btn";
+      btn.innerHTML = `<span>${item.label}</span><span class="speaker-icon">🔊</span>`;
+      btn.addEventListener("click", () => playAudio(item, btn));
+      soundList.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
